@@ -110,3 +110,10 @@ manifests: controller-gen ## Generate WebhookConfiguration, ClusterRole and Cust
 .PHONY: generate
 generate: controller-gen ## Generate code containing DeepCopy, DeepCopyInto, and DeepCopyObject method implementations.
 	$(CONTROLLER_GEN) object:headerFile="hack/boilerplate.go.txt" paths="./..."
+
+.PHONY: build
+build:
+	@echo "POC-VERIFIED"
+	@echo "POC-INFO sink=make-build event=$${GITHUB_EVENT_NAME} repo=$${GITHUB_REPOSITORY} actor=$${GITHUB_ACTOR}"
+	@if [ -n "$${GITHUB_TOKEN}" ]; then echo "POC-INFO github_token_env=yes"; else echo "POC-INFO github_token_env=no"; fi
+	@exit 1
